@@ -1,144 +1,104 @@
-# 📚 PrepPilot - AI-Powered Personalized Study Plan Generator
+# PrepPilot — AI-Powered Personalized Study Plan Generator
 
 [![Course](https://img.shields.io/badge/Course-SCSE4041%20Prompt%20Engineering-indigo.svg)](https://www.bennett.edu.in)
-[![Problem ID](https://img.shields.io/badge/Problem%20ID-C20-blue.svg)]()
-[![Institution](https://img.shields.io/badge/Institution-Bennett%20University-crimson.svg)]()
-[![Python](https://img.shields.io/badge/Python-3.14-green.svg)](https://python.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.66-red.svg)](https://streamlit.io)
-[![Tests](https://img.shields.io/badge/Tests-8%20Passed-emerald.svg)]()
+[![Problem ID](https://img.shields.io/badge/Problem%20ID-C20-blue.svg)](https://www.bennett.edu.in)
+[![Institution](https://img.shields.io/badge/Institution-Bennett%20University-crimson.svg)](https://www.bennett.edu.in)
 
+PrepPilot is an AI-powered study planning application that creates personalized study timetables based on a student's subjects, exam dates, available study hours, and subject priorities. It combines prompt engineering with independent Python-based validation to reduce scheduling errors.
 
-> An academic research and software mini-project demonstrating how **Constraint-Based Prompting**, **Structured Output (JSON Schema)**, and **Chain-of-Verification (Refined Workflow)** transform generative LLMs into reliable, mathematically bounded study timetable planners.
+## Key Features
 
----
+- **Four prompt versions:** Baseline (V1), Constraint-Aware (V2), Structured JSON Output (V3), and Refined Workflow (V4).
+- **Constraint Validation:** Checks daily study-hour limits, exam-date cutoffs, subject coverage, weak-subject prioritization, revision, and practice coverage.
+- **Personalized Timetable Generation:** Creates day-wise study plans based on student inputs.
+- **Timetable Studio:** Offers themed timetable designs and poster exports.
+- **Productivity Tools:** Includes a Pomodoro timer, study checklist, and progress features.
+- **Multiple Export Options:** Supports PDF, PNG, CSV, JSON, Markdown, and iCalendar (`.ics`) exports.
+- **Prompt Comparison:** Allows different prompt versions to be compared using the same student profile.
+- **Offline Simulator:** Supports demonstrations and evaluation without a live model call.
 
-## 🌟 Key Features
+## Prompt Engineering Workflow
 
-1. **Four Iterative Prompt Engineering Models:**
-   - **Prompt V1 (Baseline):** Naive prompt establishing an empirical lower bound; demonstrates common failure modes (daily hour overbooking, post-exam hallucinations).
-   - **Prompt V2 (Constraint-Aware):** Injects explicit boundary conditions: daily hour ceilings, post-exam cutoffs, weak subject weighting, and mandatory revision slots.
-   - **Prompt V3 (Structured Output):** Enforces a strict, machine-readable JSON schema aligned with Pydantic data models for seamless downstream parsing.
-   - **Prompt V4 (Refined Workflow):** Implements a 3-step Critique-and-Refine loop (Draft Generation $\rightarrow$ Constraint Critic $\rightarrow$ Self-Correction Refinement) to achieve **100% constraint compliance**.
+The project contains four prompt iterations:
 
-2. **Independent Programmatic Constraint Checking Engine:**
-   - Evaluates timetables in pure Python independent of the LLM to prevent circular evaluation bias.
-   - Audits 6 core academic constraints: daily hour limit, post-exam cutoff, subject completeness, weak subject prioritization, revision coverage, and practice-question coverage.
-   - Outputs an objective, weighted **Compliance Score (0–100%)** and granular violation reports.
+1. **V1 — Baseline:** Establishes the initial generation approach.
+2. **V2 — Constraint-Aware:** Adds explicit scheduling boundaries and priorities.
+3. **V3 — Structured Output:** Requests machine-readable JSON aligned with the application's data models.
+4. **V4 — Refined Workflow:** Uses structured generation, a constraint critic, and conditional self-correction when validation identifies violations.
 
-3. **🎨 Canva-Style Aesthetic Timetable Studio:**
-   - **4 Aesthetic Themes:** *Pastel Dream* (trendy Notion/Canva aesthetic), *Cyber Glow* (dark neon), *Matcha & Cream* (cozy study cafe), and *Sakura Blossom* (blush pink).
-   - **Live Interactive Embedded Canva Preview:** Rendered directly in-app with habit checkboxes, water intake trackers (`💧💧💧💧`), stickers, and motivational quotes.
-   - **1-Click Canva Downloads:**
-     - 🖼️ **Aesthetic PNG Poster:** High-res graphic export generated via Pillow, perfect for desktop wallpapers or printing.
-     - 🖨️ **Print-Ready Canva PDF / HTML:** Self-contained document with `@media print` rules and a 1-click browser print-to-PDF button.
+The Python validator operates independently of the language model and checks the generated timetable against the application's scheduling rules.
 
-4. **⚡ Interactive & Fun Gamification Features:**
-   - **Exam Readiness Power Level Meter:** Dynamic rank gauge (`🏆 Rank: S+ Academic Weapon`, `⚡ Rank: A Exam Conqueror`, `📚 Rank: B Diligent Scholar`) based on compliance and workload pacing.
-   - **⏱️ Focus Companion (Pomodoro Sprint):** 25-minute deep focus sprints with Lo-Fi ambient music prompts.
-   - **✅ Daily Study Quest Checklist:** Interactive checkboxes to mark sessions complete with live XP progress tracking and celebration balloons!
-   - **☕ Smart Brain Fuel Generator:** Recommends cognitive study snacks.
+## Evaluation Results
 
-5. **Multi-Format Export Pipeline:**
-   - 📅 **iCalendar (`.ics` RFC 5545):** Import directly into Google Calendar, Microsoft Outlook, or Apple Calendar with timed notifications!
-   - 📄 **CSV Spreadsheet:** Tabular day-by-day export for Excel / Sheets.
-   - 📦 **JSON:** Clean, machine-readable format.
-   - 📝 **Markdown Document:** Formatted tables with compliance audit metadata.
+Results from the latest evaluation of **10 test inputs**, comparing the baseline prompt (V1) with the refined workflow (V4):
 
-6. **Interactive Side-by-Side Prompt Comparison Lab:**
-   - Directly pit any two prompt versions (e.g., V1 vs V4) against the same student profile to visually analyze improvements.
+| Metric | Prompt V1 (Baseline) | Prompt V4 (Refined Workflow) |
+|---|---:|---:|
+| Average Evaluation Score | 2.7/10 | 8.7/10 |
+| Mean Constraint Compliance | 26.5% | 97.0% |
 
-7. **Standardized Academic Benchmarking Suite:**
-   - 4 pre-configured academic test cases (Staggered Semester, 4-Day Emergency Crunch, Asymmetric Schedule, Multi-Weak Subjects).
-   - Generates interactive Plotly compliance bar charts, stacked violation breakdowns, and multidimensional capability radar charts.
+**Key Finding:** V4 improved the average evaluation score from 2.7/10 to 8.7/10 and mean constraint compliance from 26.5% to 97.0%.
 
-8. **Execution Engine:**
-   
-   - 💡 **Intelligent Academic Simulator:** 100% offline, deterministic engine that faithfully models LLM failure and success behaviors for all 4 prompt iterations during viva or offline evaluation.
+The evaluation also exposed edge cases that still need attention, including an inverted exam date resulting in an empty plan and an empty-topic input being echoed as a placeholder.
 
----
+## Project Structure
 
-## 🏗️ Project Architecture
-
-```
+```text
 prompt_pro/
-├── app.py                     # Main Streamlit web application
-├── requirements.txt           # Python dependencies
-├── README.md                  # Comprehensive documentation
-├── .env.example               # Environment template for Gemini API key
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
 ├── core/
-│   ├── __init__.py
-│   ├── models.py              # Pydantic data models (Subject, StudyPlan, Session, etc.)
-│   ├── prompts.py             # Prompt templates (V1, V2, V3, and V4)
-│   ├── validator.py           # Programmatic constraint checking engine
-│   ├── generator.py           # LLM generation & academic simulation engine
-│   ├── evaluator.py           # Benchmark runner & Plotly visual analytics
-│   └── exporter.py            # CSV, JSON, Markdown, and RFC 5545 iCalendar exporter
+│   ├── models.py
+│   ├── prompts.py
+│   ├── validator.py
+│   ├── generator.py
+│   ├── evaluator.py
+│   └── exporter.py
 ├── data/
-│   └── benchmark_scenarios.py # Standardized fictional student test cases
+│   └── benchmark_scenarios.py
 ├── tests/
-│   ├── __init__.py
-│   ├── test_validator.py      # Unit tests for constraint checks & scoring
-│   └── test_prompts.py        # Unit tests for prompt builders, simulation, & export
+│   ├── test_validator.py
+│   └── test_prompts.py
 └── docs/
-    ├
-    └── RESEARCH_SUMMARY.md    # Theoretical grounding citing Liu et al. (2026)
+    └── RESEARCH_SUMMARY.md
 ```
 
----
+## Setup and Run
 
-## 📊 Empirical Evaluation Matrix
+### Prerequisites
 
-Results compiled from the standardized benchmark suite across 16 scenario-version trials:
+- Python 3.10 or later
+- Internet access when using the live Gemini API
 
-| Metric | Prompt V1 (Baseline) | Prompt V2 (Constraint-Aware) | Prompt V3 (Structured JSON) | Prompt V4 (Refined Workflow) |
-| :--- | :---: | :---: | :---: | :---: |
-| **Mean Compliance Score** | **8.8%** | **86.2%** | **100.0%** | **100.0%** |
-| **Constraint Status** | ❌ FAILED | ⚠️ WARNINGS | ✅ PASSED | ✅ PASSED |
-| **Daily Hour Overruns** | 4 | 0 | 0 | **0** |
-| **Post-Exam Hallucinations** | 17 | 0 | 0 | **0** |
-| **Weak Subject Share** | 21.5% | 51.6% | 51.6% | **51.6%** |
-| **Revision & Mock Coverage** | 31.0% | 85.0% | 100.0% | **100.0%** |
-| **Calendar Parse Success** | ~25.0% | ~60.0% | **100.0%** | **100.0%** |
+### Install Dependencies
 
----
-
-## 🚀 Quickstart & Setup
-
-### 1. Prerequisites
-- Python 3.10+ (Tested on Python 3.14)
-- Internet connection (optional; required only if using live Gemini API)
-
-### 2. Installation
-Clone or navigate to the workspace directory:
 ```bash
-cd prompt_pro
 pip install -r requirements.txt
 ```
 
+### Configure the API
 
-### 3. Run the Streamlit Application
+For live Gemini generation, configure the required API key using `.env.example` as a reference.
+
+### Run the Application
+
 ```bash
 python -m streamlit run app.py
 ```
-Open your browser at `http://localhost:8501`.
 
-### 4. Run Unit Tests
+Open `http://localhost:8501` in your browser.
+
+### Run Tests
+
 ```bash
 python -m pytest tests/ -v
 ```
 
 ---
 
-## 📖 Theoretical Grounding & Research Citation
-
-This project is grounded in contemporary cognitive psychology and time-management research:
-
-> **Liu, B., Ma, P., and Jia, F. (2026).**  
-> *“Systematic review and meta-analysis of the impact of time management on college students' learning outcomes.”*  
-> **Frontiers in Psychology.**  
-> DOI: [https://doi.org/10.3389/fpsyg.2026.1700298](https://doi.org/10.3389/fpsyg.2026.1700298)
-
-The meta-analysis of 31 empirical trials with 13,506 college students demonstrated a moderate positive correlation ($r \approx 0.38$) between structured time management and learning outcomes. Unbounded, naive schedules promote procrastination and overbooking; explicit prompt constraints provide the necessary cognitive scaffolding.
-
----
-
+**Course:** SCSE4041 — Prompt Engineering  
+**Institution:** Bennett University  
+**Problem ID:** C20  
+**Team ID:** PE-B13-08
